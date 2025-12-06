@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import ListShopItem from "./listItemShoppingCard";
 import ManagerAccount from "@/app/managerAccount/page";
-import AddItemToShoppingCard from "./addItemToshoppingCard";
+import AddItemToShoppingCard, { TnewProduct } from "./addItemToshoppingCard";
+import { TproductProps } from "./productItem";
 
 function LoginManager() {
-  const [isManager, setIsManager] = useState<boolean>(false);
+  const [isManager, setIsManager] = useState<boolean>(true);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [button, setButton] = useState<boolean>(true);
   let [managerOptions, setManagerOptions] = useState<boolean[]>([
@@ -35,7 +36,7 @@ function LoginManager() {
     if (userTry == 3) {
       setButton(false);
 
-      let countTimer = setInterval(() => {
+      let countTimer: NodeJS.Timeout = setInterval(() => {
         setTimer(timer++);
         console.log(timer);
 
@@ -69,9 +70,8 @@ function LoginManager() {
 
   // ============================ logic codes for moshahede list karbran option ============================
 
-  const HandleMoshahedeListKarbran = () =>
+  const HandleMoshahedeListKarbran: () => void = () =>
     alert("با عرض پوزش این بخش مربوط به سرور میشود");
-
 
   // ============================ logic codes for ezafe kardan mahsole jadid option ============================
   return (
@@ -101,7 +101,7 @@ function LoginManager() {
               id="name"
               className="rounded-lg p-3 w-70 mt-3 shadow-lg shadow-black transition-all duration-300 ease-in-out hover:shadow-2xl hover:bg-gray-300 mt-3u"
               placeholder="manager name ..."
-              onChange={(e) => {
+              onChange={(e: ChangeEvent<HTMLInputElement>) => {
                 setName(e.target.value);
               }}
             />
@@ -121,7 +121,7 @@ function LoginManager() {
                 id="password"
                 className="rounded-lg p-3 w-70 shadow-lg shadow-black transition-all duration-300 ease-in-out hover:shadow-2xl hover:bg-gray-300 mt-3"
                 placeholder="manager password ..."
-                onChange={(e) => {
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setPassword(e.target.value);
                 }}
               />
@@ -163,7 +163,7 @@ function LoginManager() {
                   محصولات موجود در سایت
                 </h2>
                 <div className="grid grid-cols-2">
-                  {products.map((product) => (
+                  {products.map((product: TproductProps) => (
                     <ListShopItem {...product} key={product.id} />
                   ))}
                 </div>
@@ -217,7 +217,6 @@ function LoginManager() {
               اضافه کردن محصول جدید در فروشگاه
             </p>
             <p className={`mt-5 cursor-pointer active:opacity-0`}>
-              {" "}
               روشن کردن حالت دارک مود
             </p>
             <p className={`mt-5 cursor-pointer active:opacity-0`}>

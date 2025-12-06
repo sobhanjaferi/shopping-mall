@@ -1,18 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { TproductProps } from "./productItem";
+import { ChangeEvent, useEffect, useState } from "react";
+
+export interface TnewProduct {
+  id: string;
+  image: string;
+  title: string;
+  description: string;
+  price: string;
+}
 
 function AddItemToShoppingCard() {
   const randomNumber = Math.floor(Math.random() * 100);
 
   const [newProduct, setNewProduct] = useState({
-    id: randomNumber,
+    id: String(randomNumber),
     image: "",
     title: "",
     description: "",
     price: "",
-  } as TproductProps);
+  } as TnewProduct);
 
   const HandleClick = async () => {
     const result = await fetch("http://localhost:8000/products", {
@@ -41,7 +48,7 @@ function AddItemToShoppingCard() {
             id="title"
             placeholder="نام محصول جدید ..."
             className="shadow-lg cursor-pointer shadow-black rounded-lg p-2 mr-5 transition-all duration-200 ease-in-out hover:shadow-2xl hover:bg-gray-400"
-            onChange={(e) => {
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
               setNewProduct({ ...newProduct, title: e.target.value });
             }}
           />
@@ -54,7 +61,7 @@ function AddItemToShoppingCard() {
             id="price"
             placeholder="قیمت محصول جدید ..."
             className="shadow-lg cursor-pointer shadow-black rounded-lg p-2 mr-5 transition-all duration-200 ease-in-out hover:shadow-2xl hover:bg-gray-400"
-            onChange={(e) => {
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
               setNewProduct({ ...newProduct, price: e.target.value });
             }}
           />
@@ -68,7 +75,7 @@ function AddItemToShoppingCard() {
             placeholder="توضیحات محصول جدید ..."
             className="shadow-lg cursor-pointer shadow-black rounded-lg p-2 mr-5 transition-all duration-200 ease-in-out hover:shadow-2xl hover:bg-gray-400 h-25"
             id="description"
-            onChange={(e) => {
+            onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
               setNewProduct({ ...newProduct, description: e.target.value });
             }}
           ></textarea>
@@ -81,7 +88,7 @@ function AddItemToShoppingCard() {
             id="image"
             placeholder="آدرس عکس محصول جدید ..."
             className="shadow-lg cursor-pointer shadow-black rounded-lg p-2 mr-5 transition-all duration-200 ease-in-out hover:shadow-2xl hover:bg-gray-400"
-            onChange={(e) => {
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
               setNewProduct({ ...newProduct, image: e.target.value });
             }}
           />
