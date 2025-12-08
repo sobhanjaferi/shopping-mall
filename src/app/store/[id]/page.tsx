@@ -4,7 +4,7 @@ import { TproductProps } from "@/components/productItem";
 
 export interface TidProps {
   params: Promise<{ id: String }>;
-  searchParams?: Promise<{}>;
+  searchParams?: Promise<{ page: string; per_page: string; title: string }>;
 }
 
 async function Product({ params }: TidProps) {

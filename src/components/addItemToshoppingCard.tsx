@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useState } from "react";
 
 export interface TnewProduct {
   id: string;
@@ -97,7 +97,7 @@ function AddItemToShoppingCard() {
         <div className="col-span-2 flex justify-center items-center">
           <button
             onClick={HandleClick}
-            type="button"
+            type="submit"
             className="p-4 rounded-lg border-2 border-green-800 text-green-800 text-2xl w-full transition-all duration-200 ease-in-out hover:bg-green-200 cursor-pointer active:opacity-0 "
           >
             اضافه کردن

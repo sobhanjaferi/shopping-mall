@@ -7,7 +7,7 @@ import AddItemToShoppingCard, { TnewProduct } from "./addItemToshoppingCard";
 import { TproductProps } from "./productItem";
 
 function LoginManager() {
-  const [isManager, setIsManager] = useState<boolean>(true);
+  const [isManager, setIsManager] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [button, setButton] = useState<boolean>(true);
   let [managerOptions, setManagerOptions] = useState<boolean[]>([
@@ -172,7 +172,7 @@ function LoginManager() {
               ""
             )}
 
-            {managerOptions[1] ? <AddItemToShoppingCard /> : ""}
+            {managerOptions[2] ? <AddItemToShoppingCard /> : ""}
           </section>
         </section>
 
@@ -202,13 +202,13 @@ function LoginManager() {
             </p>
             <p
               className={`mt-5 cursor-pointer active:opacity-0 ${
-                managerOptions[1] ? "text-blue-600" : ""
+                managerOptions[2] ? "text-blue-600" : ""
               }`}
               onClick={() => {
                 setManagerOptions((prev) => {
                   let newArr = [...prev];
 
-                  newArr[1] = !newArr[1];
+                  newArr[2] = !newArr[2];
 
                   return newArr;
                 });

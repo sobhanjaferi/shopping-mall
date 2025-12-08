@@ -6,6 +6,16 @@ export interface TproductProps {
   price: string;
 }
 
+export interface TproductList {
+  first: number | null;
+  prev: number | null;
+  next: number | null;
+  last: number | null;
+  pages: number;
+  items: number | null;
+  data: TproductProps[];
+}
+
 function ProductItem({ image, description, title, id, price }: TproductProps) {
   return (
     <div className="blackShad h-120">

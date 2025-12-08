@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Container from "./container";
 import { useShoppingCardContext } from "@/context/shoppingCardContext";
 import ChangeThemeBtn from "./changeThemeBtn";
+import Search from "./search";
 
 interface Titem {
   id: number;
@@ -56,7 +57,7 @@ function NavBar() {
           ))}
         </div>
 
-        <div className="flex">
+        <div className="flex justify-between items-center h-5">
           {shoppingCard.map((shopItem: Titem) => (
             <Link
               href={shopItem.link}
@@ -66,9 +67,10 @@ function NavBar() {
               {shopItem.name}
             </Link>
           ))}
-          <p className="px-2.5 pt-0.5 mx-2 rounded-full bg-red-500 text-white text-xl font-bold">
+          <p className="px-2.5 h-8 pt-0.5 mx-2 rounded-full bg-red-500 text-white text-xl font-bold">
             {cartTotalQty}
           </p>
+          <Search />
         </div>
       </div>
     </nav>
